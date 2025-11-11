@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Blockchain Voting System</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div>
+          <h1>Blockchain Voting System</h1>
+        </div>
+      </div>
+      <div class="status" id="globalStatus">Phase: <strong id="phaseBadge">Registration</strong></div>
+    </header>
+
+    <main class="main-grid">
+      <aside class="panel admin">
+        <h2>Admin</h2>
+
+        <label>Election Phase</label>
+        <div class="row input-with-btn">
+          <select id="phaseSelect" class="input short">
+            <option value="registration">Registration</option>
+            <option value="voting">Voting</option>
+            <option value="ended">Ended</option>
+          </select>
+          <button id="setPhaseBtn" class="btn small">Apply</button>
+        </div>
+
+        <label>Register Voter</label>
+        <div class="row input-with-btn">
+          <input id="voterAddr" class="input" placeholder="e.g. 0xA1B2C3" />
+          <button id="addVoterBtn" class="btn small">Register</button>
+        </div>
+
+        <label>Add Candidate</label>
+        <div class="row input-with-btn">
+          <input id="proposalName" class="input" placeholder="Candidate name" />
+          <button id="addProposalBtn" class="btn small">Add</button>
+        </div>
+
+        <div class="controls space-top">
+          <button id="mineBlockBtn" class="btn primary full">Mine Pending Votes</button>
+          <div id="adminMessage" class="message"></div>
+        </div>
+      </aside>
+
+      <section class="panel center">
+        <h2>Voting</h2>
+
+        <div class="row input-with-btn">
+          <input id="loginAddr" class="input" placeholder="Enter your address to login" />
+          <button id="loginBtn" class="btn small">Login</button>
+        </div>
+
+        <div id="voterArea" class="voter hidden">
+          <div class="muted" id="registeredStatus">Registered: —</div>
+
+          <h3>Candidates</h3>
+          <ul id="candidateList" class="candidates"></ul>
+
+          <div class="row">
+            <button id="castVoteBtn" class="btn primary full">Cast Vote</button>
+            <div id="voterMessage" class="message"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel right">
+        <h2>Blockchain & Results</h2>
+
+        <div class="mini-row">
+          <div>Pending: <span id="pendingCount">0</span></div>
+          <div>Blocks: <span id="blockCount">0</span></div>
+        </div>
+
+        <div id="chainView" class="chain-view"></div>
+
+        <h3>Results</h3>
+        <table id="resultsTable" class="results">
+          <thead><tr><th>Candidate</th><th class="right">Votes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
